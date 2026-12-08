@@ -182,6 +182,9 @@ class RecorteColeta(BaseModel):
     # Comentários em outro idioma que a coleta descartou (`workers/idioma.py`). Nulo na
     # coleta anterior ao filtro: ali todo idioma entrou.
     descartados_por_idioma: int | None = None
+    # Comentários que vieram da API com o texto vazio e não foram gravados. Nulo na
+    # coleta anterior a esse descarte: ali eles entraram e foram classificados como neutros.
+    descartados_sem_texto: int | None = None
     # O limite cortou a coleta: havia mais comentários dentro do recorte do que foi
     # coletado. Sem isso a PME leria "500 comentários" como "o vídeo tem 500".
     limite_atingido: bool

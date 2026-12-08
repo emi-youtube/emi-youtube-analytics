@@ -391,6 +391,39 @@ async def test_filtro_de_idioma_descarta_conta_e_vem_depois_do_termo():
     assert chamadas[0].url.params["maxResults"] == "100", "com filtro, a página vai cheia"
 
 
+async def test_comentario_sem_texto_e_descartado_e_contado_antes_dos_filtros():
+    """A API devolve às vezes comentário vazio; sem texto, ele iria ao classificador como neutro."""
+    itens = [
+        item_comentario("ok", texto="que propaganda linda"),
+        item_comentario("vazio", texto=""),
+        item_comentario("espacos", texto="  \n "),
+    ]
+    cliente, _ = cliente_com(lambda _: httpx.Response(200, json=resposta_comentarios(itens=itens)))
+
+    lote = await cliente.listar_comentarios(
+        VIDEO_ID,
+        limite=10,
+        aceitar_texto=lambda texto: "propaganda" in texto,
+        aceitar_idioma=lambda texto: texto.startswith("que"),
+    )
+
+    assert [c.youtube_comment_id for c in lote.comentarios] == ["ok"]
+    assert lote.lidos == 3
+    assert lote.descartados_sem_texto == 2
+    assert lote.descartados_por_termo == 0, "vazio não é 'sem o termo'"
+    assert lote.descartados_por_idioma == 0, "vazio não é 'outro idioma'"
+
+
+async def test_comentario_sem_texto_e_descartado_mesmo_sem_filtro():
+    itens = [item_comentario("vazio", texto=""), item_comentario("ok", texto="gostei")]
+    cliente, _ = cliente_com(lambda _: httpx.Response(200, json=resposta_comentarios(itens=itens)))
+
+    lote = await cliente.listar_comentarios(VIDEO_ID, limite=10)
+
+    assert [c.youtube_comment_id for c in lote.comentarios] == ["ok"]
+    assert lote.descartados_sem_texto == 1
+
+
 async def test_teto_de_leitura_protege_a_cota_quando_o_filtro_descarta_tudo():
     cliente, chamadas = cliente_com(
         paginas_infinitas(lambda p: [item_comentario(f"p{p}c{n}") for n in range(100)])

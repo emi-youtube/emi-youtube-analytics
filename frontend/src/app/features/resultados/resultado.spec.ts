@@ -81,6 +81,22 @@ describe('Resultado', () => {
     expect(recorte).toContain('só português · 7 em outros idiomas descartados');
   });
 
+  it('o recorte mostra quantos comentários vazios a coleta descartou', () => {
+    const base = RESULTADOS_DEMO.get(12)!;
+    const tela = renderizar({ ...base, recorte: { ...base.recorte, descartados_sem_texto: 28 } });
+
+    const recorte = tela.querySelector('.recorte')!.textContent!.replace(/\s+/g, ' ');
+    expect(recorte).toContain('Sem texto');
+    expect(recorte).toContain('28 comentários vazios descartados');
+  });
+
+  it('sem comentário vazio descartado, o recorte não mostra a linha', () => {
+    const base = RESULTADOS_DEMO.get(12)!;
+    const tela = renderizar({ ...base, recorte: { ...base.recorte, descartados_sem_texto: 0 } });
+
+    expect(tela.querySelector('.recorte')!.textContent).not.toContain('Sem texto');
+  });
+
   it('coleta anterior ao filtro de idioma diz que todos os idiomas entraram', () => {
     const base = RESULTADOS_DEMO.get(12)!;
     const tela = renderizar({

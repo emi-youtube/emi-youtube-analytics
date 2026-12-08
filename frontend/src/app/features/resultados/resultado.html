@@ -69,6 +69,12 @@
           }
         </dd>
       </div>
+      @if (r.recorte.descartados_sem_texto) {
+        <div class="recorte__item">
+          <dt>Sem texto</dt>
+          <dd>{{ numero(r.recorte.descartados_sem_texto) }} comentários vazios descartados</dd>
+        </div>
+      }
       <div class="recorte__item">
         <dt>Publicados a partir de</dt>
         <dd>

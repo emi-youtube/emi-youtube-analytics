@@ -110,6 +110,9 @@ class ClienteFalso:
             if publicado_apos is not None and item.publicado_em < publicado_apos:
                 lote.descartados_por_data += 1
                 continue
+            if not item.texto.strip():
+                lote.descartados_sem_texto += 1
+                continue
             if aceitar_texto is not None and not aceitar_texto(item.texto):
                 lote.descartados_por_termo += 1
                 continue
@@ -909,6 +912,7 @@ async def test_recorte_aplicado_fica_registrado_no_job_sem_mexer_no_pedido(sessa
         "descartados_por_data": 1,
         "descartados_por_termo": 1,
         "descartados_por_idioma": 0,
+        "descartados_sem_texto": 0,
     }
 
 
@@ -934,6 +938,31 @@ async def test_coleta_descarta_outro_idioma_e_registra_no_recorte(sessao):
     ).all()
     assert textos == ["que propaganda linda, chorei", "lol"]
     assert job.payload[coleta.CHAVE_RECORTE]["descartados_por_idioma"] == 2
+
+
+async def test_coleta_descarta_comentario_sem_texto_e_registra_no_recorte(sessao):
+    """Na execução 32 (08/12/2026), 28 vazios entraram e foram gravados como neutros."""
+    job = await montar_job(sessao)
+    cliente = ClienteFalso(
+        videos=[video()],
+        comentarios={
+            VIDEO_A: [
+                comentario("vazio", texto=""),
+                comentario("ok", texto="que propaganda linda, chorei"),
+                comentario("espacos", texto="   "),
+            ]
+        },
+    )
+
+    await coleta.executar_proximo(sessao, cliente)
+    await sessao.refresh(job)
+
+    textos = (await sessao.scalars(select(Comentario.texto))).all()
+    assert textos == ["que propaganda linda, chorei"]
+    recorte = job.payload[coleta.CHAVE_RECORTE]
+    assert recorte["descartados_sem_texto"] == 2
+    assert recorte["comentarios_lidos"] == 3
+    assert recorte["comentarios_coletados"] == 1
 
 
 async def test_filtro_de_idioma_desligado_grava_tudo_e_registra_nulo(sessao, monkeypatch):
