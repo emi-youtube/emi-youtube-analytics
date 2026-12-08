@@ -126,6 +126,9 @@ class LoteComentarios:
     descartados_por_data: int = 0
     descartados_por_termo: int = 0
     descartados_por_idioma: int = 0
+    # A API devolve às vezes um comentário com o texto vazio. Sem texto não há o que
+    # classificar: o classificador o gravaria como neutro e inflaria essa classe.
+    descartados_sem_texto: int = 0
     # Paginação interrompida ao passar da data mínima (ordem do mais novo para o
     # mais antigo), e não por fim de vídeo ou por limite.
     parou_na_data: bool = False
@@ -346,6 +349,11 @@ class ClienteYouTube:
                     lote.descartados_por_data += 1
                     if publicado_em is not None:
                         lote.parou_na_data = True
+                    continue
+                if not texto.strip():
+                    # Antes do termo e do idioma: um vazio não é "outro idioma" nem
+                    # "sem o termo", e contá-lo ali esconderia o motivo real.
+                    lote.descartados_sem_texto += 1
                     continue
                 if aceitar_texto is not None and not aceitar_texto(texto):
                     lote.descartados_por_termo += 1

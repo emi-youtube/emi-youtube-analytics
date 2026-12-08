@@ -385,7 +385,7 @@ async def processar(db: AsyncSession, job: Job, cliente: ClienteYouTube) -> int:
     # outros ficavam de fora da análise.
     restante = recorte.limite_aplicado
     leitura_restante = settings.worker_max_comentarios_lidos_por_execucao
-    total = lidos = por_data = por_termo = por_idioma = 0
+    total = lidos = por_data = por_termo = por_idioma = sem_texto = 0
 
     registros = [await _registrar_video(db, job, coletado) for coletado in videos]
     ordem = sorted(range(len(videos)), key=lambda i: _ordem_de_coleta(videos[i]))
@@ -410,6 +410,7 @@ async def processar(db: AsyncSession, job: Job, cliente: ClienteYouTube) -> int:
         por_data += lote.descartados_por_data
         por_termo += lote.descartados_por_termo
         por_idioma += lote.descartados_por_idioma
+        sem_texto += lote.descartados_sem_texto
 
     # O recorte que de fato valeu, ao lado do pedido congelado: é o que a tela de
     # resultados mostra para deixar claro de onde saem os números. Reatribuição (e não
@@ -429,6 +430,8 @@ async def processar(db: AsyncSession, job: Job, cliente: ClienteYouTube) -> int:
             # Nulo quando o filtro está desligado: "0 descartados" afirmaria um filtro
             # que não rodou.
             "descartados_por_idioma": por_idioma if settings.coleta_filtrar_idioma else None,
+            # Sempre ligado: comentário vazio nunca entra (não há o que classificar).
+            "descartados_sem_texto": sem_texto,
         },
     }
 
@@ -438,7 +441,8 @@ async def processar(db: AsyncSession, job: Job, cliente: ClienteYouTube) -> int:
 
     logger.info(
         "coleta finalizada id_execucao=%s videos=%s comentarios=%s lidos=%s "
-        "descartados_por_data=%s descartados_por_termo=%s descartados_por_idioma=%s",
+        "descartados_por_data=%s descartados_por_termo=%s descartados_por_idioma=%s "
+        "descartados_sem_texto=%s",
         job.id_execucao,
         len(videos),
         total,
@@ -446,6 +450,7 @@ async def processar(db: AsyncSession, job: Job, cliente: ClienteYouTube) -> int:
         por_data,
         por_termo,
         por_idioma,
+        sem_texto,
     )
     return total
 

@@ -91,6 +91,11 @@ export interface RecorteColeta {
    * Nulo na coleta anterior ao filtro, quando todo idioma entrava.
    */
   descartados_por_idioma?: number | null;
+  /**
+   * Comentários que vieram da API com o texto vazio e não foram gravados.
+   * Nulo na coleta anterior a esse descarte, quando eles entravam como neutros.
+   */
+  descartados_sem_texto?: number | null;
   /** O limite cortou a coleta: havia mais comentários no recorte do que o coletado. */
   limite_atingido: boolean;
 }
