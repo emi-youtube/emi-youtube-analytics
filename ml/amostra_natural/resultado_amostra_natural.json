@@ -1,0 +1,176 @@
+{
+  "data_utc": "2026-12-09T04:14:39.223756+00:00",
+  "id_execucao": 32,
+  "metodo_amostra": "aleatoria simples sem reposicao",
+  "semente": 42,
+  "populacao": 1424,
+  "tamanho": 303,
+  "concordancia": {
+    "kappa_fleiss": 0.5361790542747042,
+    "faixa_landis_koch": "moderada",
+    "meta_kappa": 0.6,
+    "atingiu_meta": false,
+    "kappa_cohen_por_par": {
+      "avaliador_1 x avaliador_2": 0.6756235949041859,
+      "avaliador_1 x avaliador_3": 0.46643187321153423,
+      "avaliador_2 x avaliador_3": 0.4804640472802889
+    },
+    "kappa_fleiss_por_classe": {
+      "positivo": 0.5995362077479449,
+      "negativo": 0.6088381330685203,
+      "neutro": 0.4341267041563778
+    },
+    "distribuicao_por_avaliador": {
+      "avaliador_1": {
+        "neutro": 115,
+        "positivo": 139,
+        "negativo": 49
+      },
+      "avaliador_2": {
+        "neutro": 141,
+        "positivo": 129,
+        "negativo": 33
+      },
+      "avaliador_3": {
+        "neutro": 81,
+        "positivo": 190,
+        "negativo": 32
+      }
+    },
+    "unanimes": 180,
+    "maioria_simples": 119,
+    "empates": 4,
+    "empates_resolvidos_no_consenso": 4,
+    "duvidas_coletivas": 0
+  },
+  "gabarito": {
+    "total": 303,
+    "fora_por_empate_sem_decisao": 0,
+    "distribuicao": {
+      "positivo": {
+        "n": 147,
+        "proporcao": 0.48514851485148514,
+        "ic95": [
+          0.4294138475303485,
+          0.5412550443638878
+        ]
+      },
+      "negativo": {
+        "n": 35,
+        "proporcao": 0.11551155115511551,
+        "ic95": [
+          0.08423831361716883,
+          0.1564118876447282
+        ]
+      },
+      "neutro": {
+        "n": 121,
+        "proporcao": 0.39933993399339934,
+        "ic95": [
+          0.345786116883009,
+          0.45541415040014865
+        ]
+      }
+    }
+  },
+  "versoes_modelo": [
+    "bertimbau-emi 1.0.0"
+  ],
+  "sem_previsao": 0,
+  "modelo": {
+    "total_avaliado": 303,
+    "acuracia": 0.6864686468646864,
+    "f1_macro": 0.6373039706373039,
+    "ic95_f1_macro": [
+      0.5756625591413846,
+      0.6912811677783933
+    ],
+    "precisao_macro": 0.6450003797372218,
+    "revocacao_macro": 0.7030902719214408,
+    "kappa_cohen_com_gabarito": 0.5018344813263645,
+    "por_classe": {
+      "positivo": {
+        "precisao": 0.8133333333333334,
+        "revocacao": 0.8299319727891157,
+        "f1": 0.8215488215488216,
+        "ic95_f1": [
+          0.7709071969696969,
+          0.8673856717191346
+        ],
+        "suporte": 147
+      },
+      "negativo": {
+        "precisao": 0.3684210526315789,
+        "revocacao": 0.8,
+        "f1": 0.5045045045045045,
+        "ic95_f1": [
+          0.3789473684210526,
+          0.6140688259109309
+        ],
+        "suporte": 35
+      },
+      "neutro": {
+        "precisao": 0.7532467532467533,
+        "revocacao": 0.4793388429752066,
+        "f1": 0.5858585858585859,
+        "ic95_f1": [
+          0.4999378109452736,
+          0.6631592582492501
+        ],
+        "suporte": 121
+      }
+    },
+    "matriz_confusao": {
+      "linhas": "gabarito",
+      "colunas": "previsto",
+      "valores": {
+        "positivo": {
+          "positivo": 122,
+          "negativo": 9,
+          "neutro": 16
+        },
+        "negativo": {
+          "positivo": 4,
+          "negativo": 28,
+          "neutro": 3
+        },
+        "neutro": {
+          "positivo": 24,
+          "negativo": 39,
+          "neutro": 58
+        }
+      }
+    },
+    "distribuicao_prevista": {
+      "positivo": {
+        "n": 150,
+        "proporcao": 0.49504950495049505,
+        "ic95": [
+          0.4391692159039796,
+          0.5510537480607658
+        ]
+      },
+      "negativo": {
+        "n": 76,
+        "proporcao": 0.2508250825082508,
+        "ic95": [
+          0.2053414280024406,
+          0.30254775822308055
+        ]
+      },
+      "neutro": {
+        "n": 77,
+        "proporcao": 0.25412541254125415,
+        "ic95": [
+          0.2083930934710247,
+          0.30601411677799956
+        ]
+      }
+    },
+    "diferenca_prevista_menos_gabarito_pontos": {
+      "positivo": 1.0,
+      "negativo": 13.5,
+      "neutro": -14.5
+    }
+  }
+}
