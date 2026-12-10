@@ -161,18 +161,18 @@ O `POST /execucoes` **responde 202 Accepted imediatamente** — nunca processa n
 
 ---
 
-## 8. Estado atual (setembro/2026)
+## 8. Estado atual (dezembro/2026)
 
-**Sprint 0 — concluída.** Contas criadas: GitHub org, Supabase (região sa-east-1), Azure for Students, Vercel, conta Google do projeto, chaves Gemini e YouTube, Colab com GPU confirmada.
+**Desenvolvimento concluído.** A cadeia `coleta → inferencia → topicos` roda em produção (Vercel, Azure App Service B1 e Supabase), com o BERTimbau `bertimbau-emi 1.0.0` como classificador, multiempresa, convites, LGPD, cota do YouTube por empresa e expurgo de 30 dias.
 
-**Em andamento agora, em paralelo:**
+**Avaliação concluída (Capítulo 5 do TCC):**
+- teste estratificado de 334 comentários, gabarito de três avaliadores: F1-score macro 0,731 [0,682; 0,776], kappa de Cohen 0,601, comparado a léxico, TF-IDF com regressão logística e Gemini;
+- amostra na distribuição natural (303 comentários da execução 32, Netflix Brasil, fora do corpus), pedida pela banca: F1-score macro 0,637 [0,576; 0,691], kappa de Cohen 0,502; só o BERTimbau foi avaliado. Código em `ml/amostra_natural`, resultado em `ml/amostra_natural/resultado_amostra_natural.json`;
+- rodada de testes de 08/12/2026 (revisão 55325ec): backend 607 (606 aprovados, 1 ignorado), frontend 143, pipeline de IA 298 (294 aprovados, 4 ignorados); 13 casos de teste de sistema aprovados em produção.
 
-- **Sprint 1 (dupla ML):** curadoria manual de 15–20 vídeos publicitários (em andamento, não bloqueia código) → script de coleta → rotulagem fraca → mini-amostra → Kappa → fine-tuning piloto → **gate de decisão**.
-- **Sprint 3 (dupla Infra):** schema das 10 tabelas → auth JWT → CRUD de modelo de análise → tabela `jobs` + `POST /execucoes` → worker de coleta → **worker de inferência** (interface do classificador + implementação léxica; o BERTimbau troca a implementação) → **rotas de resultado, comentários e painel** (frontend saiu do mock) → **worker de tópicos** (TF-IDF + NMF). A cadeia `coleta → inferencia → topicos` está fechada.
+**TCC:** versão corrigida (v17) entregue à banca em dezembro/2026. Não há novo treinamento nem nova comparação de métodos prevista; esses experimentos estão nos trabalhos futuros do Capítulo 6.
 
-Backlog completo no Trello (board "Emi YouTube Analytics", uma lista por sprint).
-
----
+As planilhas da rotulagem humana, com texto de comentários, nunca entram no repositório (`ml/amostra_natural/planilhas/` e `respostas/` estão no `.gitignore`).
 
 ## 9. Graphify
 
