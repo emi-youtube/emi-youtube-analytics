@@ -48,6 +48,8 @@ bertimbau-rodada*.zip
 # repositorio e publico. Sao regeneraveis a partir do banco.
 ml/amostra/planilhas/
 ml/amostra/respostas/
+ml/amostra_natural/planilhas/
+ml/amostra_natural/respostas/
 
 # SentiLex-PT02: recurso de terceiros (CC-BY 4.0), 6,9 MB, baixado conforme o
 # ml/lexico/README.md. Fica fora do repositorio pelo mesmo motivo do corpus -- e
